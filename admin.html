@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doom Tech Admin | Electronics Backoffice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Login / First-Time Setup View -->
+  <div id="adminLoginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="eyebrow" id="authEyebrow">Electronics Backoffice</span>
+        <h1>DOOM TECH</h1>
+        <p id="authSubtitle">Sign in with your saved admin email and password.</p>
+      </div>
+      <form id="adminLoginForm" class="form-stack" autocomplete="off">
+        <div class="field">
+          <label for="loginEmail">Admin Email</label>
+          <input id="loginEmail" type="email" placeholder="Enter admin email" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter password" autocomplete="new-password" required />
+        </div>
+        <div class="field" id="confirmPasswordField" hidden>
+          <label for="loginConfirmPassword">Confirm Password</label>
+          <input id="loginConfirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password" />
+        </div>
+        <div id="loginError" class="error-banner" hidden></div>
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary btn-full">Sign In to Admin</button>
+      </form>
+      <a href="/" class="back-link">&larr; Return to Live Storefront</a>
+    </div>
+  </div>
+
+  <!-- Dashboard Shell -->
+  <div id="adminAppView" class="admin-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-name">DOOM TECH</span>
+        <span class="brand-sub">ADMIN CONSOLE</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">Overview</button>
+        <button class="nav-item" data-tab="orders">COD Orders <span class="pill" id="navOrdersCount">0</span></button>
+        <button class="nav-item" data-tab="products">Products <span class="pill" id="navProductsCount">0</span></button>
+        <button class="nav-item" data-tab="coupons">Coupons</button>
+        <button class="nav-item" data-tab="messages">Messages <span class="pill" id="navMsgCount">0</span></button>
+        <button class="nav-item" data-tab="settings">Store Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" class="btn btn-outline-light btn-sm btn-full">View Storefront</a>
+        <button id="adminLogoutBtn" class="btn btn-ghost btn-sm btn-full" style="margin-top:8px;">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h2 id="tabTitle">Overview</h2>
+        <div class="topbar-actions">
+          <button id="openAddProductBtn" class="btn btn-primary btn-sm">+ Add Product</button>
+        </div>
+      </header>
+      <div id="tabContent" class="tab-content"></div>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add New Product</h3>
+        <button class="close-btn" id="closeProductModal">&times;</button>
+      </div>
+      <form id="productForm" class="form-stack">
+        <input type="hidden" id="prodId" />
+        <div class="field">
+          <label for="prodTitle">Product Title *</label>
+          <input id="prodTitle" required placeholder="e.g. boAt Lunar Seek Smartwatch" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="prodSku">SKU / Code</label>
+            <input id="prodSku" placeholder="e.g. KHD-SWAT-BLK" />
+          </div>
+          <div class="field">
+            <label for="prodStock">Closing Stock</label>
+            <input id="prodStock" type="number" value="10" min="0" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="prodCategory">Category</label>
+            <select id="prodCategory">
+              <option value="smartwatches">Smartwatches</option>
+              <option value="audio-earbuds">Audio &amp; Earbuds</option>
+              <option value="smart-glasses">AI &amp; Audio Glasses</option>
+              <option value="power-gadgets">Power &amp; Smart Gadgets</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prodTag">Badge Tag</label>
+            <input id="prodTag" value="New Arrival" placeholder="Best Seller / AI Series" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="prodPrice">Sale Price (৳) *</label>
+            <input id="prodPrice" type="number" required value="1799" />
+          </div>
+          <div class="field">
+            <label for="prodOldPrice">Original Price (৳)</label>
+            <input id="prodOldPrice" type="number" value="2499" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Product Image</label>
+          <div class="upload-box">
+            <img id="prodImagePreview" class="upload-preview" src="assets/images/products/boat-lunar-seek.webp" alt="Preview" />
+            <div class="upload-controls">
+              <label class="btn btn-outline btn-sm upload-btn" for="prodImageFile">Upload From Device</label>
+              <input id="prodImageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+              <span id="prodUploadStatus" class="upload-status">PNG, JPG, WEBP up to 5MB</span>
+            </div>
+          </div>
+          <div class="form-row-2" style="margin-top:8px;">
+            <select id="prodImage">
+              <option value="">-- Or choose preset image --</option>
+              <option value="assets/images/products/boat-lunar-seek.webp">boAt Lunar Seek Smartwatch</option>
+              <option value="assets/images/products/x-watch-1-pro.webp">X Watch 1 Pro</option>
+              <option value="assets/images/products/v7-pro-watch.webp">SKG V7 Pro Watch</option>
+              <option value="assets/images/products/v7-watch.webp">SKG V7 Watch</option>
+              <option value="assets/images/products/x-watch-se.webp">X Watch SE</option>
+              <option value="assets/images/products/boat-airdopes-91.webp">boAt Airdopes 91</option>
+              <option value="assets/images/products/boat-airdopes-131.webp">boAt Airdopes 131 PRO</option>
+              <option value="assets/images/products/boat-rockerz-110.webp">boAt Rockerz 110 Neckband</option>
+              <option value="assets/images/products/f8-ai-glass.webp">F8 Pro AI Glasses</option>
+              <option value="assets/images/products/xg88-pro.webp">XG88 Pro Audio Glasses</option>
+              <option value="assets/images/products/boat-pb300.webp">boAt EnergyShroom PB300</option>
+              <option value="assets/images/products/ai-dazi.webp">AI Table Companion (AI Dazi)</option>
+              <option value="assets/images/products/fascial-gun.webp">Fascial Gun</option>
+              <option value="assets/images/products/hair-dryer.webp">Hair Dryer</option>
+              <option value="assets/images/products/butterfly-wings.webp">Electric Butterfly Wings</option>
+            </select>
+            <input id="prodImageUrl" placeholder="Image path or URL" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <label class="check-label"><input id="prodBestSeller" type="checkbox" /> Mark as Best Seller</label>
+          <label class="check-label"><input id="prodNewArrival" type="checkbox" checked /> Mark as New Arrival</label>
+        </div>
+        <div class="field">
+          <label for="prodDesc">Description</label>
+          <textarea id="prodDesc" rows="3" placeholder="Specs, features, and warranty details..."></textarea>
+        </div>
+        <button type="submit" id="saveProductBtn" class="btn btn-primary btn-full">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Invoice Modal -->
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">Order Invoice</h3>
+        <button class="close-btn" id="closeOrderModal">&times;</button>
+      </div>
+      <div id="orderModalBody" class="form-stack"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="adminToast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
