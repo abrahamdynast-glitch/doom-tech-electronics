@@ -913,7 +913,7 @@
     else if (hash === "#return-policy")
       renderPolicy(
         "7-Day Replacement Policy",
-        "<p>Doom Tech offers a transparent 7-day replacement policy for any manufacturing defect with original packaging intact.</p><p>Contact us at <strong>+880 1770-848793</strong> or <strong>support@doomtech.com</strong> with your Invoice ID.</p>"
+        "<p>Doom Tech offers a transparent 7-day replacement policy for any manufacturing defect with original packaging intact.</p><p>Contact us at <strong>01786647606</strong> or <strong>dynast2049@gmail.com</strong> with your Invoice ID.</p>"
       );
     else if (hash === "#privacy-policy")
       renderPolicy(
