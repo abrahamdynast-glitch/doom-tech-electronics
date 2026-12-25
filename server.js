@@ -37,8 +37,8 @@ const SEED_DB = {
   brand: {
     name: "Doom Tech",
     bnName: "ডুম টেক",
-    phone: "+880 1770-848793",
-    email: "support@doomtech.com",
+    phone: "01786647606",
+    email: "dynast2049@gmail.com",
     address: "House 24, Road 11, Banani, Dhaka 1213, Bangladesh",
     freeShippingThreshold: 1500,
     dhakaShipping: 70,
